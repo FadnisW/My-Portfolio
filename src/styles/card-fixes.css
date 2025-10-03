@@ -1,0 +1,35 @@
+/* 
+ * Card visibility fixes
+ * Ensures cards are visible by default, even before animations are applied
+ */
+
+.card-item {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+.text-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+.image-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+.button-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* 
+ * These !important rules ensure that even if GSAP or other JavaScript 
+ * tries to hide these elements, they will remain visible.
+ * The animations will still work as enhancements, but the content
+ * will be accessible regardless of animation state.
+ */
