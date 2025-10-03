@@ -1,12 +1,11 @@
 import emailjs from '@emailjs/browser';
 
-// EmailJS Configuration
-// You'll need to replace these with your actual EmailJS credentials
+// EmailJS Configuration using environment variables
 const EMAILJS_CONFIG = {
-  SERVICE_ID: 'YOUR_EMAILJS_SERVICE_ID', // Replace with your EmailJS service ID
-  TEMPLATE_ID_CONTACT: 'YOUR_CONTACT_TEMPLATE_ID', // Replace with your contact template ID
-  TEMPLATE_ID_NEWSLETTER: 'YOUR_NEWSLETTER_TEMPLATE_ID', // Replace with your newsletter template ID
-  PUBLIC_KEY: 'YOUR_EMAILJS_PUBLIC_KEY', // Replace with your EmailJS public key
+  SERVICE_ID: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_EMAILJS_SERVICE_ID',
+  TEMPLATE_ID_CONTACT: import.meta.env.VITE_EMAILJS_TEMPLATE_ID_CONTACT || 'YOUR_CONTACT_TEMPLATE_ID',
+  TEMPLATE_ID_NEWSLETTER: import.meta.env.VITE_EMAILJS_TEMPLATE_ID_NEWSLETTER || 'YOUR_NEWSLETTER_TEMPLATE_ID',
+  PUBLIC_KEY: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_EMAILJS_PUBLIC_KEY',
 };
 
 // Initialize EmailJS
@@ -199,4 +198,4 @@ export const getEmailJSSetupInstructions = () => {
     5. Replace the placeholder values in this file with your actual credentials
     6. Test the functionality
   `;
-}; 
+};
